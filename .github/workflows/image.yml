@@ -5,7 +5,7 @@ name: Publish lab images
 # them instead of building; a cloud's container service can only pull them.
 on:
   push:
-    branches: [main, publish-images]
+    branches: [main]
     paths:
       - build/**
       - isoloom.yml
