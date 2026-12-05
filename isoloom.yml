@@ -30,6 +30,9 @@ machines:
     # The claimed evidence: the launch token is single-use, so it must survive restarts.
     volumes: {evidence: /var/lib/ctf}
     app:
+      # Published on Docker Hub (the image workflow builds and pushes it on every change): a run
+      # pulls it when it can and only builds build/database when it can't.
+      image: cyberctf/invoice-portal-api:database
       build: build/database
       steps: [run: provision/database.sh]
     # Once the database answers: claim this player's evidence (reads the token file above) and
@@ -46,6 +49,7 @@ machines:
     depends_on: [database]
     resources: {cpus: 1, memory_mb: 1024}
     app:
+      image: cyberctf/invoice-portal-api:web
       build: build/web
       steps: [run: provision/web.sh]
 
