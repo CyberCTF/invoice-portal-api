@@ -5,6 +5,7 @@
   "description": "Globex Finance gives suppliers a small read-only API to check their invoices. Learn to read the docs and make an authenticated request to look one up.",
   "category": "web",
   "difficulty": 1,
+  "launch_minutes": 8,
   "evidence_kind": "AMOUNT",
   "evidence_params": {
     "min": 1000,
